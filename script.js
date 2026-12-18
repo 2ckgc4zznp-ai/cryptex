@@ -87,6 +87,35 @@
 
   form.addEventListener("submit", calculate);
   amountInput.addEventListener("input", calculate);
+
+  // Let visitors move an example asset directly into the converter.
+  document.querySelectorAll("[data-use-asset]").forEach((link) => {
+    link.addEventListener("click", () => {
+      const ticker = link.dataset.useAsset;
+      if (!ASSETS[ticker]) return;
+      fromSelect.value = ticker;
+      toSelect.value = ticker === "USDT" ? "BTC" : "USDT";
+      calculate();
+    });
+  });
+
+  // Copy only the locally calculated demo result; no transaction is created.
+  const copyButton = document.getElementById("copyResult");
+  copyButton?.addEventListener("click", async () => {
+    if (amountField.classList.contains("invalid") || resultOutput.textContent === "—") {
+      message.textContent = "Сначала введите корректную сумму для расчёта.";
+      return;
+    }
+    const value = resultOutput.textContent + " " + toSelect.value;
+    try {
+      if (!navigator.clipboard?.writeText) throw new Error("Clipboard API unavailable");
+      await navigator.clipboard.writeText(value);
+      message.textContent = "Результат скопирован: " + value;
+      message.classList.remove("message-error");
+    } catch (error) {
+      message.textContent = "Не удалось скопировать автоматически. Выделите результат и скопируйте вручную.";
+    }
+  });
   fromSelect.addEventListener("change", calculate);
   toSelect.addEventListener("change", calculate);
 
