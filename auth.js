@@ -36,11 +36,11 @@
     const isProfile = panel === "profile";
     signInPanel.hidden = isProfile;
     profilePanel.hidden = !isProfile;
+    const dialog = overlay.querySelector(".auth-dialog");
+    dialog?.setAttribute("aria-labelledby", isProfile ? "profileHeading" : "authTitle");
     if (isProfile) {
-      document.getElementById("authTitle")?.setAttribute("id", "authTitle");
       profileName?.focus();
     } else {
-      document.getElementById("authTitle")?.focus?.();
       googleButton?.focus();
     }
   }
@@ -99,7 +99,7 @@
     accountButton.textContent = "Мой профиль";
     profileHeading.textContent = user.displayName || "Личный кабинет";
     profileName.value = user.displayName || "";
-    profileEmail.value = user.email || "Не указана";
+    profileEmail.value = user.email || "";
     profileProvider.textContent = user.provider === "google" ? "Вход через Google" : "Вход через Яндекс ID";
     renderAvatar(user);
   }
