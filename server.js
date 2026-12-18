@@ -22,7 +22,11 @@ function requiredEnv(name) {
 
 const NODE_ENV = process.env.NODE_ENV || "development";
 const PORT = Number(process.env.PORT || 3000);
-const APP_URL = requiredEnv("APP_URL").replace(/\/+$/, "");
+const APP_URL = requiredEnv("APP_URL").replace(/\\/+$/, "");
+const APP_URL_PARSED = new URL(APP_URL);
+if (APP_URL_PARSED.pathname !== "/" || APP_URL_PARSED.search || APP_URL_PARSED.hash) {
+  throw new Error("APP_URL must be an origin only, without a path, query, or fragment.");
+}
 const DATABASE_URL = requiredEnv("DATABASE_URL");
 const SESSION_SECRET = requiredEnv("SESSION_SECRET");
 
@@ -387,6 +391,10 @@ async function finishOAuth(req, res, provider) {
   }
 }
 
+function asyncHandler(handler) {
+  return (req, res, next) => Promise.resolve(handler(req, res, next)).catch(next);
+}
+
 function requireSignedIn(req, res, next) {
   if (!req.session.userId) {
     return res.status(401).json({ error: "Требуется войти в аккаунт." });
@@ -420,7 +428,7 @@ app.get("/api/health", async (_req, res) => {
   }
 });
 
-app.get("/api/me", requireSignedIn, async (req, res) => {
+app.get("/api/me", requireSignedIn, asyncHandler(async (req, res) => {
   const result = await pool.query(
     `SELECT id, provider, email, display_name, avatar_url, created_at, last_login_at
        FROM cryptex_users WHERE id = $1 LIMIT 1`,
@@ -435,9 +443,9 @@ app.get("/api/me", requireSignedIn, async (req, res) => {
     await saveSession(req);
   }
   return res.json({ user: publicUser(result.rows[0]), csrfToken: req.session.csrfToken });
-});
+}));
 
-app.patch("/api/profile", requireSignedIn, requireCsrf, async (req, res) => {
+app.patch("/api/profile", requireSignedIn, requireCsrf, asyncHandler(async (req, res) => {
   const displayName = typeof req.body?.displayName === "string"
     ? req.body.displayName.replace(/[\u0000-\u001f\u007f]/g, "").trim()
     : "";
@@ -455,9 +463,9 @@ app.patch("/api/profile", requireSignedIn, requireCsrf, async (req, res) => {
   );
   if (!result.rowCount) return res.status(404).json({ error: "Аккаунт не найден." });
   return res.json({ user: publicUser(result.rows[0]) });
-});
+}));
 
-app.post("/api/logout", requireSignedIn, requireCsrf, async (req, res) => {
+app.post("/api/logout", requireSignedIn, requireCsrf, asyncHandler(async (req, res) => {
   await destroySession(req);
   res.clearCookie("cryptex.sid", {
     httpOnly: true,
@@ -466,7 +474,7 @@ app.post("/api/logout", requireSignedIn, requireCsrf, async (req, res) => {
     path: "/"
   });
   return res.json({ ok: true });
-});
+}));
 
 app.get("/auth/google", authLimiter, async (req, res, next) => {
   try { return await startOAuth(req, res, "google"); } catch (error) { return next(error); }
