@@ -406,3 +406,8 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
 }
+
+
+/* Clear validation feedback for the demo converter */
+.amount-field.invalid + .amount-help { color: var(--red); }
+.converter-message.message-error { color: var(--red); }
