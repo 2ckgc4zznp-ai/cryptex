@@ -1,6 +1,14 @@
 (() => {
   "use strict";
 
+  // GitHub Pages is the static mirror. Move visitors to the deployed app so
+  // account sessions and OAuth callbacks stay on the same origin.
+  const APP_ORIGIN = "https://cryptex-app-production.up.railway.app";
+  if (window.location.hostname.endsWith(".github.io")) {
+    window.location.replace(APP_ORIGIN + "/");
+    return;
+  }
+
   const overlay = document.getElementById("authOverlay");
   const accountButton = document.getElementById("accountButton");
   const closeButton = document.getElementById("authClose");
