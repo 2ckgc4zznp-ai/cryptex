@@ -1,44 +1,139 @@
 (() => {
   "use strict";
-  const rates = { BTC: 67420, ETH: 3240, USDT: 1, SOL: 145 };
-  const amount = document.getElementById("amount");
-  const from = document.getElementById("from");
-  const to = document.getElementById("to");
-  const result = document.getElementById("result");
-  const rate = document.getElementById("rate");
+
+  const ASSETS = Object.freeze({
+    BTC: Object.freeze({ name: "Bitcoin", sampleUsd: 67420 }),
+    ETH: Object.freeze({ name: "Ethereum", sampleUsd: 3240 }),
+    USDT: Object.freeze({ name: "Tether", sampleUsd: 1 }),
+    SOL: Object.freeze({ name: "Solana", sampleUsd: 145 })
+  });
+  const MAX_AMOUNT = 1_000_000_000_000;
+
   const form = document.getElementById("exchangeForm");
-  const format = (value, digits = 8) => value.toLocaleString("ru-RU", { maximumFractionDigits: digits });
+  const amountInput = document.getElementById("amount");
+  const fromSelect = document.getElementById("from");
+  const toSelect = document.getElementById("to");
+  const resultOutput = document.getElementById("result");
+  const rateText = document.getElementById("rateText");
+  const message = document.getElementById("converterMessage");
+  const amountField = document.getElementById("amountField");
+  const amountHelp = document.getElementById("amountHelp");
+
+  if (!form || !amountInput || !fromSelect || !toSelect || !resultOutput) return;
+
+  const numberFormat = new Intl.NumberFormat("ru-RU", {
+    maximumFractionDigits: 8
+  });
+
+  function formatNumber(value) {
+    if (!Number.isFinite(value)) return "—";
+    if (value !== 0 && Math.abs(value) < 0.00000001) {
+      return new Intl.NumberFormat("ru-RU", { maximumSignificantDigits: 8 }).format(value);
+    }
+    return numberFormat.format(value);
+  }
+
+  function showInvalid(messageText) {
+    amountField.classList.add("invalid");
+    amountInput.setAttribute("aria-invalid", "true");
+    amountHelp.textContent = messageText;
+    resultOutput.textContent = "—";
+    rateText.textContent = "Расчёт недоступен";
+    message.textContent = messageText;
+    message.classList.add("message-error");
+  }
+
+  function showValid() {
+    amountField.classList.remove("invalid");
+    amountInput.setAttribute("aria-invalid", "false");
+    amountHelp.textContent = "Можно ввести сумму вручную или выбрать пример ниже.";
+    message.textContent = "Демонстрационный расчёт. Реальный обмен не выполняется.";
+    message.classList.remove("message-error");
+  }
+
   function calculate(event) {
     if (event) event.preventDefault();
-    const n = Number(amount.value);
-    if (amount.value.trim() === "" || !Number.isFinite(n) || n < 0) {
-      result.textContent = "Проверьте сумму";
-      rate.textContent = "Введите корректное неотрицательное число";
+
+    const rawAmount = amountInput.value.trim();
+    const amount = Number(rawAmount);
+
+    if (rawAmount === "" || !Number.isFinite(amount) || amount < 0 || amount > MAX_AMOUNT) {
+      showInvalid("Введите число от 0 до 1 000 000 000 000.");
       return;
     }
-    const ratio = rates[from.value] / rates[to.value];
-    result.textContent = format(n * ratio);
-    rate.textContent = "1 " + from.value + " = " + format(ratio) + " " + to.value;
+
+    const from = fromSelect.value;
+    const to = toSelect.value;
+    const sourceAsset = ASSETS[from];
+    const targetAsset = ASSETS[to];
+
+    if (!sourceAsset || !targetAsset) {
+      showInvalid("Не удалось распознать выбранный актив. Обновите страницу.");
+      return;
+    }
+
+    const exchangeRate = sourceAsset.sampleUsd / targetAsset.sampleUsd;
+    const convertedAmount = amount * exchangeRate;
+
+    if (!Number.isFinite(convertedAmount)) {
+      showInvalid("Слишком большое значение для расчёта. Уменьшите сумму.");
+      return;
+    }
+
+    showValid();
+    resultOutput.textContent = formatNumber(convertedAmount);
+    rateText.textContent = "1 " + from + " = " + formatNumber(exchangeRate) + " " + to;
   }
+
   form.addEventListener("submit", calculate);
-  [amount, from, to].forEach(el => el.addEventListener("input", calculate));
-  document.getElementById("swap").addEventListener("click", () => {
-    const previous = from.value;
-    from.value = to.value;
-    to.value = previous;
+  amountInput.addEventListener("input", calculate);
+  fromSelect.addEventListener("change", calculate);
+  toSelect.addEventListener("change", calculate);
+
+  document.querySelectorAll("[data-amount]").forEach((button) => {
+    button.addEventListener("click", () => {
+      amountInput.value = button.dataset.amount || "";
+      calculate();
+      amountInput.focus();
+    });
+  });
+
+  const swapButton = document.getElementById("swap");
+  swapButton?.addEventListener("click", () => {
+    const previousFrom = fromSelect.value;
+    fromSelect.value = toSelect.value;
+    toSelect.value = previousFrom;
     calculate();
   });
-  const nav = document.getElementById("nav");
-  const toggle = document.getElementById("menuToggle");
-  toggle.addEventListener("click", () => {
-    const isOpen = nav.classList.toggle("open");
-    toggle.setAttribute("aria-expanded", String(isOpen));
-    toggle.setAttribute("aria-label", isOpen ? "Закрыть меню" : "Открыть меню");
-  });
-  nav.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
+
+  const nav = document.getElementById("primaryNav");
+  const menuToggle = document.getElementById("menuToggle");
+
+  function closeMenu() {
+    if (!nav || !menuToggle) return;
     nav.classList.remove("open");
-    toggle.setAttribute("aria-expanded", "false");
-    toggle.setAttribute("aria-label", "Открыть меню");
-  }));
+    menuToggle.setAttribute("aria-expanded", "false");
+    menuToggle.setAttribute("aria-label", "Открыть меню");
+  }
+
+  menuToggle?.addEventListener("click", () => {
+    const isOpen = nav.classList.toggle("open");
+    menuToggle.setAttribute("aria-expanded", String(isOpen));
+    menuToggle.setAttribute("aria-label", isOpen ? "Закрыть меню" : "Открыть меню");
+  });
+
+  nav?.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", closeMenu);
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") closeMenu();
+  });
+
+  document.addEventListener("click", (event) => {
+    if (!nav || !menuToggle || !nav.classList.contains("open")) return;
+    if (!nav.contains(event.target) && !menuToggle.contains(event.target)) closeMenu();
+  });
+
   calculate();
 })();
