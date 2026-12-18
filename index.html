@@ -1,98 +1,208 @@
 <!doctype html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#080d19">
-  <meta name="description" content="CRYPTEX — демонстрационный интерфейс для знакомства с цифровыми активами и принципом конвертации.">
-  <title>CRYPTEX — цифровые активы без сложностей</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <meta name="theme-color" content="#090e1b">
+  <meta name="description" content="CRYPTEX — демонстрационная платформа для знакомства с цифровыми активами и принципом конвертации.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="CRYPTEX — цифровые активы понятным языком">
+  <meta property="og:description" content="Изучайте цифровые активы и пробуйте конвертер в интерактивном демо-интерфейсе.">
+  <title>CRYPTEX — цифровые активы понятным языком</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%238b9cff'/%3E%3Ctext x='32' y='44' font-family='Arial' font-size='42' font-weight='700' text-anchor='middle' fill='%23090e1b'%3EC%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
 </head>
 <body>
-  <div class="topline"><span class="live-dot"></span> ИНТЕРАКТИВНАЯ ДЕМО-ВЕРСИЯ <span class="topline-note">Все значения на странице — примеры</span></div>
+  <div class="notice-bar"><span class="status-dot" aria-hidden="true"></span><strong>ДЕМО-РЕЖИМ</strong><span>Все курсы, балансы и изменения на сайте — условные примеры</span></div>
+
   <header class="site-header">
-    <a class="brand" href="#home" aria-label="CRYPTEX — главная"><span class="brand-icon">C</span><span>CRYPTEX<span class="brand-period">.</span></span></a>
-    <button class="menu-toggle" id="menuToggle" aria-label="Открыть меню" aria-expanded="false"><span></span><span></span></button>
-    <nav class="nav" id="nav">
-      <a href="#market">Обзор рынка</a><a href="#convert">Конвертер</a><a href="#features">Возможности</a><a href="#faq">FAQ</a>
-    </nav>
-    <a class="header-cta" href="#convert">Открыть демо <span>↗</span></a>
+    <div class="header-inner">
+      <a class="brand" href="#home" aria-label="CRYPTEX — на главную">
+        <span class="brand-mark" aria-hidden="true">C</span><span class="brand-name">CRYPTEX<span>.</span></span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="primaryNav">
+        <span></span><span></span><span class="sr-only">Меню</span>
+      </button>
+      <nav class="primary-nav" id="primaryNav" aria-label="Основная навигация">
+        <a href="#market">Активы</a>
+        <a href="#converter">Конвертер</a>
+        <a href="#how-it-works">Как это работает</a>
+        <a href="#faq">Вопросы</a>
+      </nav>
+      <a class="header-button" href="#converter">Открыть демо <span aria-hidden="true">↗</span></a>
+    </div>
   </header>
 
   <main>
-    <section class="hero section-wrap" id="home">
+    <section class="hero page-width" id="home">
       <div class="hero-copy">
-        <div class="eyebrow"><span class="eyebrow-line"></span> ЦИФРОВЫЕ АКТИВЫ — ПРОСТО</div>
-        <h1>Поймите рынок.<br><span>Изучайте возможности.</span></h1>
-        <p class="hero-lead">Знакомьтесь с цифровыми активами и изучайте принципы конвертации в чистом, понятном интерфейсе.</p>
-        <div class="hero-actions"><a class="btn btn-primary" href="#convert">Попробовать конвертер <span>→</span></a><a class="text-link" href="#market">Изучить обзор <span>↓</span></a></div>
-        <div class="hero-assurance"><span class="shield">✓</span> Без регистрации и подключения кошелька <i></i> Только демонстрация</div>
-      </div>
-      <div class="hero-visual">
-        <div class="visual-glow"></div>
-        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
-        <div class="coin coin-btc">₿</div><div class="coin coin-eth">◆</div><div class="coin coin-sol">◎</div>
-        <div class="visual-card">
-          <div class="visual-card-top"><span>ДЕМО-ПОРТФЕЛЬ</span><span class="demo-pill">SAMPLE</span></div>
-          <div class="visual-label">Примерная стоимость</div><div class="visual-value">$12,480<span>.50</span></div>
-          <div class="visual-change">↗ +2.8% <span>условное изменение</span></div>
-          <svg class="chart" viewBox="0 0 440 142" role="img" aria-label="Декоративный пример графика">
-            <defs><linearGradient id="chartFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#7c8cff" stop-opacity=".34"/><stop offset="1" stop-color="#7c8cff" stop-opacity="0"/></linearGradient></defs>
-            <path d="M0 112 C28 106 35 86 63 94 S102 112 126 78 S164 91 188 62 S224 74 249 55 S288 67 310 42 S350 57 371 27 S411 35 440 9 L440 142 L0 142Z" fill="url(#chartFill)"/>
-            <path d="M0 112 C28 106 35 86 63 94 S102 112 126 78 S164 91 188 62 S224 74 249 55 S288 67 310 42 S350 57 371 27 S411 35 440 9" fill="none" stroke="#8c9aff" stroke-width="3" stroke-linecap="round"/>
-          </svg>
-          <div class="visual-foot"><span>BTC <b>0.084</b></span><span>ETH <b>1.25</b></span><span>USDT <b>4,200</b></span></div>
+        <div class="eyebrow"><span class="eyebrow-mark"></span> ЦИФРОВЫЕ АКТИВЫ — ПРОСТО</div>
+        <h1>Понимайте рынок.<br><span>Изучайте возможности.</span></h1>
+        <p class="hero-description">Знакомьтесь с популярными цифровыми активами и пробуйте конвертацию в спокойном, понятном интерфейсе.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#converter">Попробовать конвертер <span aria-hidden="true">→</span></a>
+          <a class="button-link" href="#market">Посмотреть активы <span aria-hidden="true">↓</span></a>
         </div>
-        <div class="float-note"><span class="float-icon">✦</span><span><b>Изучайте</b><small>в своём темпе</small></span></div>
+        <div class="hero-trust">
+          <span class="trust-icon" aria-hidden="true">✓</span>
+          <span>Без регистрации</span><i aria-hidden="true"></i><span>Без подключения кошелька</span>
+        </div>
+      </div>
+
+      <div class="hero-art" aria-label="Иллюстрация демонстрационного портфеля">
+        <div class="art-glow"></div>
+        <div class="art-orbit orbit-a"></div><div class="art-orbit orbit-b"></div>
+        <div class="floating-coin coin-bitcoin" aria-hidden="true">₿</div>
+        <div class="floating-coin coin-ethereum" aria-hidden="true">◆</div>
+        <div class="floating-coin coin-solana" aria-hidden="true">◎</div>
+        <div class="portfolio-card">
+          <div class="portfolio-top"><span>ПРИМЕР ПОРТФЕЛЯ</span><span class="demo-label">DEMO</span></div>
+          <p class="portfolio-caption">Условная стоимость активов</p>
+          <div class="portfolio-total">$12,480<span>.50</span></div>
+          <div class="portfolio-growth"><span aria-hidden="true">↗</span> +2.8% <small>условное изменение</small></div>
+          <div class="portfolio-chart" aria-hidden="true">
+            <svg viewBox="0 0 440 120" preserveAspectRatio="none">
+              <defs><linearGradient id="portfolioFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#8f9fff" stop-opacity=".32"/><stop offset="1" stop-color="#8f9fff" stop-opacity="0"/></linearGradient></defs>
+              <path class="chart-area" d="M0 94 C26 88 34 68 61 76 S99 91 122 65 S160 76 184 49 S221 61 246 43 S285 55 308 34 S349 47 370 22 S407 30 440 8 L440 120 L0 120Z"/>
+              <path class="chart-stroke" d="M0 94 C26 88 34 68 61 76 S99 91 122 65 S160 76 184 49 S221 61 246 43 S285 55 308 34 S349 47 370 22 S407 30 440 8"/>
+            </svg>
+          </div>
+          <div class="portfolio-assets">
+            <div><span class="asset-dot dot-btc"></span><span>BTC</span><b>0.084</b></div>
+            <div><span class="asset-dot dot-eth"></span><span>ETH</span><b>1.25</b></div>
+            <div><span class="asset-dot dot-usdt"></span><span>USDT</span><b>2,767.22</b></div>
+          </div>
+          <div class="portfolio-footnote">Данные приведены только для примера</div>
+        </div>
+        <div class="art-caption"><span class="art-caption-icon">✦</span><span><b>Учитесь на примерах</b><small>Без реальных операций</small></span></div>
       </div>
     </section>
 
-    <section class="market-section section-wrap" id="market">
-      <div class="section-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> ОБЗОР АКТИВОВ</div><h2>Рынок в фокусе<span class="accent">.</span></h2></div><p>Примеры популярных цифровых активов. Значения условные и не являются рыночными котировками.</p></div>
-      <div class="asset-grid">
-        <article class="asset-card"><div class="asset-top"><span class="asset-symbol btc">₿</span><span class="asset-code">BTC</span><span class="asset-kind">Bitcoin</span></div><div class="asset-price">$67,420.00</div><div class="asset-bottom"><span class="asset-caption">Пример цены</span><span class="change positive">+2.41%</span></div><div class="mini-line line-a"><svg viewBox="0 0 160 42"><path d="M0 32 L18 27 34 31 52 16 70 23 88 12 106 19 126 7 145 13 160 3"/></svg></div></article>
-        <article class="asset-card"><div class="asset-top"><span class="asset-symbol eth">◆</span><span class="asset-code">ETH</span><span class="asset-kind">Ethereum</span></div><div class="asset-price">$3,240.00</div><div class="asset-bottom"><span class="asset-caption">Пример цены</span><span class="change positive">+1.82%</span></div><div class="mini-line line-b"><svg viewBox="0 0 160 42"><path d="M0 30 L18 22 36 27 52 18 70 24 88 9 106 16 126 13 145 4 160 9"/></svg></div></article>
-        <article class="asset-card"><div class="asset-top"><span class="asset-symbol sol">◎</span><span class="asset-code">SOL</span><span class="asset-kind">Solana</span></div><div class="asset-price">$145.00</div><div class="asset-bottom"><span class="asset-caption">Пример цены</span><span class="change negative">−0.64%</span></div><div class="mini-line line-c"><svg viewBox="0 0 160 42"><path d="M0 8 L18 14 36 9 52 20 70 16 88 28 106 22 126 34 145 25 160 31"/></svg></div></article>
-        <article class="asset-card"><div class="asset-top"><span class="asset-symbol usdt">₮</span><span class="asset-code">USDT</span><span class="asset-kind">Tether</span></div><div class="asset-price">$1.00</div><div class="asset-bottom"><span class="asset-caption">Пример цены</span><span class="change neutral">0.00%</span></div><div class="mini-line line-d"><svg viewBox="0 0 160 42"><path d="M0 21 L18 20 36 22 52 19 70 21 88 20 106 22 126 19 145 20 160 19"/></svg></div></article>
+    <section class="market-section section-pad" id="market">
+      <div class="page-width">
+        <div class="section-heading">
+          <div><div class="eyebrow"><span class="eyebrow-mark"></span> ОБЗОР АКТИВОВ</div><h2>Популярные активы<span class="accent">.</span></h2></div>
+          <p>Примеры четырёх известных активов. Значения условные, статичные и не отражают текущую рыночную ситуацию.</p>
+        </div>
+        <div class="asset-grid">
+          <article class="asset-card">
+            <div class="asset-heading"><span class="asset-icon icon-btc">₿</span><span class="asset-ticker">BTC</span><span class="asset-name">Bitcoin</span></div>
+            <div class="asset-value">$67,420.00</div>
+            <div class="asset-meta"><span>Условная цена</span><span class="movement positive">+2.41%</span></div>
+            <svg class="sparkline spark-positive" viewBox="0 0 150 42" aria-hidden="true"><path d="M0 33 L16 29 30 32 46 18 61 25 77 13 92 20 109 9 127 14 150 3"/></svg>
+          </article>
+          <article class="asset-card">
+            <div class="asset-heading"><span class="asset-icon icon-eth">◆</span><span class="asset-ticker">ETH</span><span class="asset-name">Ethereum</span></div>
+            <div class="asset-value">$3,240.00</div>
+            <div class="asset-meta"><span>Условная цена</span><span class="movement positive">+1.82%</span></div>
+            <svg class="sparkline spark-blue" viewBox="0 0 150 42" aria-hidden="true"><path d="M0 31 L17 23 32 27 47 19 63 24 78 11 94 17 111 13 130 5 150 10"/></svg>
+          </article>
+          <article class="asset-card">
+            <div class="asset-heading"><span class="asset-icon icon-sol">◎</span><span class="asset-ticker">SOL</span><span class="asset-name">Solana</span></div>
+            <div class="asset-value">$145.00</div>
+            <div class="asset-meta"><span>Условная цена</span><span class="movement negative">−0.64%</span></div>
+            <svg class="sparkline spark-negative" viewBox="0 0 150 42" aria-hidden="true"><path d="M0 6 L17 13 32 9 48 20 63 16 79 28 95 22 111 34 130 25 150 31"/></svg>
+          </article>
+          <article class="asset-card">
+            <div class="asset-heading"><span class="asset-icon icon-usdt">₮</span><span class="asset-ticker">USDT</span><span class="asset-name">Tether</span></div>
+            <div class="asset-value">$1.00</div>
+            <div class="asset-meta"><span>Условная цена</span><span class="movement neutral">0.00%</span></div>
+            <svg class="sparkline spark-positive" viewBox="0 0 150 42" aria-hidden="true"><path d="M0 21 L17 20 32 22 48 19 63 21 79 20 95 22 111 19 130 20 150 19"/></svg>
+          </article>
+        </div>
+        <div class="market-disclaimer"><span aria-hidden="true">ⓘ</span> Цены и проценты вымышлены для демонстрации интерфейса. Это не финансовые данные и не инвестиционная рекомендация.</div>
       </div>
-      <div class="data-disclaimer"><span>ⓘ</span> Данные вымышлены для демонстрации интерфейса. Не используйте их для принятия финансовых решений.</div>
     </section>
 
-    <section class="convert-section" id="convert"><div class="convert-inner section-wrap">
-      <div class="convert-copy"><div class="eyebrow"><span class="eyebrow-line"></span> ИНТЕРАКТИВНЫЙ ИНСТРУМЕНТ</div><h2>Конвертация.<br><span>Без лишних шагов.</span></h2><p>Выберите активы и сумму — конвертер покажет примерный результат на основе встроенных демонстрационных значений.</p>
-        <div class="convert-points"><div><span class="point-check">✓</span> Мгновенный учебный расчёт</div><div><span class="point-check">✓</span> Четыре популярных актива</div><div><span class="point-check">✓</span> Никаких реальных переводов</div></div>
-      </div>
-      <form class="converter" id="exchangeForm">
-        <div class="converter-heading"><div><span class="converter-kicker">CRYPTEX TOOL</span><h3>Демо-конвертер</h3></div><span class="demo-pill">DEMO MODE</span></div>
-        <label for="amount">Вы отправляете</label><div class="amount-box"><input id="amount" type="number" min="0" step="any" value="1" inputmode="decimal" aria-label="Сумма для конвертации"><select id="from" aria-label="Исходный актив"><option value="BTC">BTC</option><option value="ETH">ETH</option><option value="USDT" selected>USDT</option><option value="SOL">SOL</option></select></div>
-        <button class="swap-button" type="button" id="swap" aria-label="Поменять активы местами">⇅</button>
-        <label for="to">Вы получаете</label><div class="amount-box result-box"><output id="result" for="amount">0.00001483</output><select id="to" aria-label="Целевой актив"><option value="BTC" selected>BTC</option><option value="ETH">ETH</option><option value="USDT">USDT</option><option value="SOL">SOL</option></select></div>
-        <div class="rate-row"><span id="rate">Условный курс</span><span>Комиссия: <b>не учитывается</b></span></div>
-        <button class="btn btn-primary calculate-btn" type="submit">Рассчитать <span>→</span></button>
-        <p class="form-disclaimer">Это только математическая симуляция. Обмен, покупка и продажа активов не осуществляются.</p>
-      </form>
-    </div></section>
+    <section class="converter-section section-pad" id="converter">
+      <div class="converter-layout page-width">
+        <div class="converter-copy">
+          <div class="eyebrow"><span class="eyebrow-mark"></span> ДЕМО-ИНСТРУМЕНТ</div>
+          <h2>Конвертация<br><span>без лишних шагов.</span></h2>
+          <p>Выберите активы и сумму. Конвертер рассчитает примерный результат на основе фиксированных демонстрационных значений.</p>
+          <ul class="benefit-list">
+            <li><span>✓</span> Расчёт сразу при изменении суммы</li>
+            <li><span>✓</span> Четыре актива и смена направления</li>
+            <li><span>✓</span> Никаких переводов и подключений</li>
+          </ul>
+          <div class="rate-source-note"><span class="note-icon">i</span><span><b>Откуда берутся значения?</b><br>Курсы прописаны в коде страницы и не обновляются автоматически.</span></div>
+        </div>
 
-    <section class="features-section section-wrap" id="features">
-      <div class="center-heading"><div class="eyebrow"><span class="eyebrow-line"></span> ПРИНЦИП CRYPTEX</div><h2>Технологии — понятным языком<span class="accent">.</span></h2><p>Пространство, где можно спокойно разобраться в базовых понятиях цифровых активов.</p></div>
-      <div class="feature-grid">
-        <article class="feature-card"><div class="feature-icon">⌁</div><h3>Наглядный обзор</h3><p>Карточки активов помогают познакомиться с тикерами, условными ценами и обозначениями.</p><span class="feature-number">01</span></article>
-        <article class="feature-card"><div class="feature-icon">⇄</div><h3>Простой расчёт</h3><p>Поменяйте направление конвертации и посмотрите, как меняется результат вычисления.</p><span class="feature-number">02</span></article>
-        <article class="feature-card"><div class="feature-icon">◈</div><h3>Прозрачный формат</h3><p>Без регистрации, подключения кошелька и сбора платёжных данных в этой демо-версии.</p><span class="feature-number">03</span></article>
+        <form class="converter-card" id="exchangeForm" novalidate>
+          <div class="converter-card-heading">
+            <div><span class="tool-overline">CRYPTEX TOOL</span><h3>Демо-конвертер</h3></div>
+            <span class="demo-label">DEMO MODE</span>
+          </div>
+          <label class="field-label" for="amount">Вы отправляете</label>
+          <div class="amount-field" id="amountField">
+            <input id="amount" name="amount" type="number" min="0" max="1000000000000" step="any" value="1000" inputmode="decimal" autocomplete="off" aria-describedby="amountHelp">
+            <select id="from" name="from" aria-label="Исходный актив">
+              <option value="BTC">BTC</option><option value="ETH">ETH</option><option value="USDT" selected>USDT</option><option value="SOL">SOL</option>
+            </select>
+          </div>
+          <div class="amount-help" id="amountHelp">Можно ввести сумму вручную или выбрать пример ниже.</div>
+          <div class="quick-amounts" aria-label="Примеры суммы">
+            <button type="button" data-amount="100">100</button>
+            <button type="button" data-amount="500">500</button>
+            <button type="button" data-amount="1000">1 000</button>
+            <button type="button" data-amount="5000">5 000</button>
+          </div>
+          <button class="swap-control" id="swap" type="button" aria-label="Поменять исходный и целевой активы местами"><span aria-hidden="true">↕</span> Поменять активы</button>
+          <label class="field-label" for="to">Вы получаете</label>
+          <div class="amount-field output-field">
+            <output id="result" for="amount" aria-live="polite">0.0148321</output>
+            <select id="to" name="to" aria-label="Целевой актив">
+              <option value="BTC" selected>BTC</option><option value="ETH">ETH</option><option value="USDT">USDT</option><option value="SOL">SOL</option>
+            </select>
+          </div>
+          <div class="calculation-meta"><span id="rateText">1 USDT = 0,00001483 BTC</span><span>Комиссия не учитывается</span></div>
+          <button class="button button-primary calculate-button" type="submit">Рассчитать <span aria-hidden="true">→</span></button>
+          <p class="converter-message" id="converterMessage" role="status">Демонстрационный расчёт. Реальный обмен не выполняется.</p>
+        </form>
       </div>
     </section>
 
-    <section class="faq-section" id="faq"><div class="section-wrap faq-inner"><div><div class="eyebrow"><span class="eyebrow-line"></span> ВОПРОСЫ И ОТВЕТЫ</div><h2>Всё по делу<span class="accent">.</span></h2><p>Коротко о том, что умеет текущая версия CRYPTEX.</p></div><div class="faq-list">
-      <details><summary>Это настоящая криптобиржа? <span>＋</span></summary><p>Нет. CRYPTEX сейчас — демонстрационный интерфейс. Он не подключён к биржам и не проводит операции с цифровыми активами.</p></details>
-      <details><summary>Курсы на странице реальные? <span>＋</span></summary><p>Нет. Все цены, проценты и балансы — условные примеры, встроенные в код. Они не обновляются и не отражают текущий рынок.</p></details>
-      <details><summary>Нужно ли подключать кошелёк? <span>＋</span></summary><p>Нет. В этой версии не нужно подключать кошелёк, вводить seed-фразу, пароль или платёжные данные.</p></details>
-      <details><summary>Что можно сделать дальше? <span>＋</span></summary><p>Можно развивать проект: улучшить интерфейс, добавить образовательные материалы и отдельно спроектировать безопасную серверную архитектуру.</p></details>
-    </div></div></section>
+    <section class="how-section section-pad" id="how-it-works">
+      <div class="page-width">
+        <div class="center-heading">
+          <div class="eyebrow"><span class="eyebrow-mark"></span> КАК ЭТО РАБОТАЕТ</div>
+          <h2>Три простых шага<span class="accent">.</span></h2>
+          <p>Здесь можно освоиться с интерфейсом без регистрации и финансовых обязательств.</p>
+        </div>
+        <div class="steps-grid">
+          <article class="step-card"><span class="step-index">01</span><div class="step-icon">⌕</div><h3>Изучите активы</h3><p>Посмотрите на примеры тикеров, названий и условных цен популярных активов.</p></article>
+          <article class="step-card"><span class="step-index">02</span><div class="step-icon">⇄</div><h3>Выберите пару</h3><p>В конвертере укажите, какой актив условно отдаёте и какой хотите получить.</p></article>
+          <article class="step-card"><span class="step-index">03</span><div class="step-icon">✓</div><h3>Посмотрите расчёт</h3><p>Измените сумму или направление и сравните математический результат.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq-section section-pad" id="faq">
+      <div class="faq-layout page-width">
+        <div class="faq-intro">
+          <div class="eyebrow"><span class="eyebrow-mark"></span> FAQ</div>
+          <h2>Частые вопросы<span class="accent">.</span></h2>
+          <p>Честно рассказываем, что умеет текущая версия CRYPTEX.</p>
+        </div>
+        <div class="faq-list">
+          <details><summary>CRYPTEX — настоящая биржа?<span aria-hidden="true">＋</span></summary><p>Нет. Это статический демонстрационный сайт. Он не подключён к биржам, банкам или платёжным системам и не выполняет торговые операции.</p></details>
+          <details><summary>Курсы на странице актуальные?<span aria-hidden="true">＋</span></summary><p>Нет. Значения заданы вручную в коде только для демонстрации. Они не обновляются и не должны использоваться для финансовых решений.</p></details>
+          <details><summary>Нужно ли подключать криптокошелёк?<span aria-hidden="true">＋</span></summary><p>Нет. Сайт не запрашивает seed-фразу, приватные ключи, пароли или платёжные данные. Ничего подключать не требуется.</p></details>
+          <details><summary>Можно ли здесь купить или продать криптовалюту?<span aria-hidden="true">＋</span></summary><p>Нет. Конвертер показывает только математический пример по условным значениям. Он не создаёт заявки и не перемещает деньги или цифровые активы.</p></details>
+          <details><summary>Что потребуется для настоящего сервиса?<span aria-hidden="true">＋</span></summary><p>Отдельная серверная часть, проверенные поставщики данных, безопасность аккаунтов, правовая оценка, мониторинг и аудит. Одной статической страницы для этого недостаточно.</p></details>
+        </div>
+      </div>
+    </section>
   </main>
-  <footer class="footer"><div class="footer-main"><a class="brand" href="#home"><span class="brand-icon">C</span><span>CRYPTEX<span class="brand-period">.</span></span></a><p>Понятный взгляд на цифровые активы.</p><a class="back-top" href="#home">Наверх ↑</a></div><div class="footer-bottom"><span>© 2026 CRYPTEX. Демонстрационный проект.</span><span>Не является финансовым сервисом или инвестиционной рекомендацией.</span></div></footer>
+
+  <footer class="site-footer">
+    <div class="footer-main page-width">
+      <div><a class="brand" href="#home"><span class="brand-mark" aria-hidden="true">C</span><span class="brand-name">CRYPTEX<span>.</span></span></a><p class="footer-tagline">Цифровые активы — понятным языком.</p></div>
+      <div class="footer-links"><a href="#market">Активы</a><a href="#converter">Конвертер</a><a href="#how-it-works">Как это работает</a><a href="#faq">FAQ</a></div>
+      <a class="back-to-top" href="#home">Наверх ↑</a>
+    </div>
+    <div class="footer-bottom page-width"><span>© 2026 CRYPTEX. Демонстрационный проект.</span><span>Не является финансовым сервисом или инвестиционной рекомендацией.</span></div>
+  </footer>
 </body>
 </html>
