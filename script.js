@@ -1,13 +1,44 @@
 (() => {
-"use strict";
-const rates={BTC:87420,ETH:2940,USDT:1,SOL:145};
-const amount=document.getElementById("amount"),from=document.getElementById("from"),to=document.getElementById("to"),result=document.getElementById("result"),rate=document.getElementById("rate");
-function calculate(e){if(e)e.preventDefault();const n=Number(amount.value);if(!Number.isFinite(n)||n<0){result.textContent="Введите сумму";rate.textContent="Укажите корректное неотрицательное число.";return;}const v=n*rates[from.value]/rates[to.value];result.textContent=v.toLocaleString("ru-RU",{maximumFractionDigits:8});rate.textContent="Условный курс: 1 "+from.value+" = "+(rates[from.value]/rates[to.value]).toLocaleString("ru-RU",{maximumFractionDigits:8})+" "+to.value;}
-document.getElementById("exchangeForm").addEventListener("submit",calculate);
-[amount,from,to].forEach(x=>x.addEventListener("input",calculate));
-document.getElementById("swap").addEventListener("click",()=>{const v=from.value;from.value=to.value;to.value=v;calculate();});
-const nav=document.getElementById("nav"),toggle=document.getElementById("menuToggle");
-toggle.addEventListener("click",()=>nav.classList.toggle("open"));
-nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>nav.classList.remove("open")));
-calculate();
+  "use strict";
+  const rates = { BTC: 67420, ETH: 3240, USDT: 1, SOL: 145 };
+  const amount = document.getElementById("amount");
+  const from = document.getElementById("from");
+  const to = document.getElementById("to");
+  const result = document.getElementById("result");
+  const rate = document.getElementById("rate");
+  const form = document.getElementById("exchangeForm");
+  const format = (value, digits = 8) => value.toLocaleString("ru-RU", { maximumFractionDigits: digits });
+  function calculate(event) {
+    if (event) event.preventDefault();
+    const n = Number(amount.value);
+    if (amount.value.trim() === "" || !Number.isFinite(n) || n < 0) {
+      result.textContent = "Проверьте сумму";
+      rate.textContent = "Введите корректное неотрицательное число";
+      return;
+    }
+    const ratio = rates[from.value] / rates[to.value];
+    result.textContent = format(n * ratio);
+    rate.textContent = "1 " + from.value + " = " + format(ratio) + " " + to.value;
+  }
+  form.addEventListener("submit", calculate);
+  [amount, from, to].forEach(el => el.addEventListener("input", calculate));
+  document.getElementById("swap").addEventListener("click", () => {
+    const previous = from.value;
+    from.value = to.value;
+    to.value = previous;
+    calculate();
+  });
+  const nav = document.getElementById("nav");
+  const toggle = document.getElementById("menuToggle");
+  toggle.addEventListener("click", () => {
+    const isOpen = nav.classList.toggle("open");
+    toggle.setAttribute("aria-expanded", String(isOpen));
+    toggle.setAttribute("aria-label", isOpen ? "Закрыть меню" : "Открыть меню");
+  });
+  nav.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
+    nav.classList.remove("open");
+    toggle.setAttribute("aria-expanded", "false");
+    toggle.setAttribute("aria-label", "Открыть меню");
+  }));
+  calculate();
 })();
