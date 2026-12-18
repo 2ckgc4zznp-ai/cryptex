@@ -411,3 +411,31 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 /* Clear validation feedback for the demo converter */
 .amount-field.invalid + .amount-help { color: var(--red); }
 .converter-message.message-error { color: var(--red); }
+
+
+/* Asset-to-converter actions and result utilities */
+.asset-card { padding-bottom: 48px; }
+.asset-action {
+  position: absolute; z-index: 2; left: 19px; bottom: 13px;
+  display: inline-flex; align-items: center; gap: 7px;
+  color: #b6c2ff; font-size: 9px; font-weight: 700;
+  transition: color .18s ease, gap .18s ease;
+}
+.asset-action span { color: var(--accent); font-size: 13px; }
+.asset-action:hover { color: #fff; gap: 10px; }
+.asset-action:focus-visible { outline-offset: 4px; border-radius: 2px; }
+.result-tools {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  margin-top: 12px; color: #7787a0; font-size: 9px;
+}
+.result-tools button {
+  border: 1px solid #3b4a68; border-radius: 6px; padding: 6px 9px;
+  color: #bac6ff; background: #17243b; font-size: 9px; font-weight: 650;
+  cursor: pointer; transition: background .18s, border-color .18s;
+}
+.result-tools button:hover { border-color: #8798ff; background: #1d2b48; }
+.result-tools button:disabled { opacity: .45; cursor: not-allowed; }
+@media (max-width: 740px) {
+  .asset-card { padding-bottom: 45px; }
+  .asset-action { left: 15px; bottom: 11px; }
+}
