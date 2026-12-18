@@ -90,24 +90,28 @@
             <div class="asset-heading"><span class="asset-icon icon-btc">₿</span><span class="asset-ticker">BTC</span><span class="asset-name">Bitcoin</span></div>
             <div class="asset-value">$67,420.00</div>
             <div class="asset-meta"><span>Условная цена</span><span class="movement positive">+2.41%</span></div>
+            <a class="asset-action" href="#converter" data-use-asset="BTC" aria-label="Использовать Bitcoin в конвертере">В конвертер <span aria-hidden="true">→</span></a>
             <svg class="sparkline spark-positive" viewBox="0 0 150 42" aria-hidden="true"><path d="M0 33 L16 29 30 32 46 18 61 25 77 13 92 20 109 9 127 14 150 3"/></svg>
           </article>
           <article class="asset-card">
             <div class="asset-heading"><span class="asset-icon icon-eth">◆</span><span class="asset-ticker">ETH</span><span class="asset-name">Ethereum</span></div>
             <div class="asset-value">$3,240.00</div>
             <div class="asset-meta"><span>Условная цена</span><span class="movement positive">+1.82%</span></div>
+            <a class="asset-action" href="#converter" data-use-asset="ETH" aria-label="Использовать Ethereum в конвертере">В конвертер <span aria-hidden="true">→</span></a>
             <svg class="sparkline spark-blue" viewBox="0 0 150 42" aria-hidden="true"><path d="M0 31 L17 23 32 27 47 19 63 24 78 11 94 17 111 13 130 5 150 10"/></svg>
           </article>
           <article class="asset-card">
             <div class="asset-heading"><span class="asset-icon icon-sol">◎</span><span class="asset-ticker">SOL</span><span class="asset-name">Solana</span></div>
             <div class="asset-value">$145.00</div>
             <div class="asset-meta"><span>Условная цена</span><span class="movement negative">−0.64%</span></div>
+            <a class="asset-action" href="#converter" data-use-asset="SOL" aria-label="Использовать Solana в конвертере">В конвертер <span aria-hidden="true">→</span></a>
             <svg class="sparkline spark-negative" viewBox="0 0 150 42" aria-hidden="true"><path d="M0 6 L17 13 32 9 48 20 63 16 79 28 95 22 111 34 130 25 150 31"/></svg>
           </article>
           <article class="asset-card">
             <div class="asset-heading"><span class="asset-icon icon-usdt">₮</span><span class="asset-ticker">USDT</span><span class="asset-name">Tether</span></div>
             <div class="asset-value">$1.00</div>
             <div class="asset-meta"><span>Условная цена</span><span class="movement neutral">0.00%</span></div>
+            <a class="asset-action" href="#converter" data-use-asset="USDT" aria-label="Использовать Tether в конвертере">В конвертер <span aria-hidden="true">→</span></a>
             <svg class="sparkline spark-positive" viewBox="0 0 150 42" aria-hidden="true"><path d="M0 21 L17 20 32 22 48 19 63 21 79 20 95 22 111 19 130 20 150 19"/></svg>
           </article>
         </div>
@@ -157,6 +161,7 @@
             </select>
           </div>
           <div class="calculation-meta"><span id="rateText">1 USDT = 0,00001483 BTC</span><span>Комиссия не учитывается</span></div>
+          <div class="result-tools"><span>Результат расчёта</span><button id="copyResult" type="button" aria-label="Скопировать результат конвертации">Копировать <span aria-hidden="true">↗</span></button></div>
           <button class="button button-primary calculate-button" type="submit">Рассчитать <span aria-hidden="true">→</span></button>
           <p class="converter-message" id="converterMessage" role="status">Демонстрационный расчёт. Реальный обмен не выполняется.</p>
         </form>
