@@ -22,7 +22,7 @@ function requiredEnv(name) {
 
 const NODE_ENV = process.env.NODE_ENV || "development";
 const PORT = Number(process.env.PORT || 3000);
-const APP_URL = requiredEnv("APP_URL").replace(/\\/+$/, "");
+const APP_URL = requiredEnv("APP_URL").replace(/\/+$/, "");
 const APP_URL_PARSED = new URL(APP_URL);
 if (APP_URL_PARSED.pathname !== "/" || APP_URL_PARSED.search || APP_URL_PARSED.hash) {
   throw new Error("APP_URL must be an origin only, without a path, query, or fragment.");
